@@ -1,0 +1,8 @@
+# Weiterleitungen (Netlify)
+# OdA Konfigurator liegt weiterhin als passwortgeschuetzte Seite auf Squarespace
+/oda-2027    https://oarfish-manatee-wskn.squarespace.com/oda-2027    302!
+/oda-2027/*  https://oarfish-manatee-wskn.squarespace.com/oda-2027    302!
+
+# Pitch-Seiten liegen im separaten Netlify-Projekt incredible-dragon-194482 (Ordner Dokumente/senler-pitches)
+/implenia-2027    https://incredible-dragon-194482.netlify.app/implenia-2027/    200!
+/implenia-2027/*  https://incredible-dragon-194482.netlify.app/implenia-2027/:splat    200!

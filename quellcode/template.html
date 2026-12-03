@@ -1,0 +1,432 @@
+<!-- Design & Code: Sam Asuncion, 2026
+     © 2026 Sam Asuncion. Entwurf aus Eigeninitiative, nicht im Auftrag erstellt.
+     Version 1.0, Stand 30.11.2026 -->
+<title>Senler Media</title>
+<meta name="author" content="Sam Asuncion">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one calm column; type carries the page, video and logos give it life. Brand colours from the Senler guide v1.2. */
+:root{
+  /* Senler Palette (Nov 2026): Charcoal, Magenta, Off White. Magenta Hell nur auf Charcoal. */
+  --charcoal:#1F2421; --magenta:#E6187D; --offwhite:#FAF6EC; --magenta-hell:#EC4A99;
+  --k-start:#C9BFA8; --k-betreuung:#8F9391; --k-produktion:#1F2421; --k-distribution:#4C504E; --k-reporting:#D7D8D7;
+  --bg:var(--offwhite); --surface:#FFFDF7; --fg:var(--charcoal); --muted:#4C504E; --line:#E3DDCF;
+  --logo:#8F9391; --stage:var(--charcoal); --stage-fg:var(--offwhite);
+  --accent:var(--magenta); --accent-fg:var(--offwhite);
+  --box:var(--charcoal); --box-fg:var(--offwhite); --box-accent:var(--magenta-hell); --box-accent-fg:var(--charcoal);
+  --mark:var(--accent); --berry:var(--accent);
+  --display:"Outfit","Causten","Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --text:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --wrap:1180px; --radius:22px;
+}
+/* Dunkel nur per Schalter; Standard ist hell. */
+:root[data-theme="dark"]{
+  --bg:var(--charcoal); --surface:#282E2A; --fg:var(--offwhite); --muted:#D7D8D7; --line:#383E3A;
+  --logo:#8F9391; --stage:#151917; --stage-fg:var(--offwhite);
+  --accent:var(--magenta-hell); --accent-fg:var(--charcoal);
+  --box:var(--offwhite); --box-fg:var(--charcoal); --box-accent:var(--magenta); --box-accent-fg:var(--offwhite);
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--berry);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.eyebrow{font:600 16px/1.2 var(--display);letter-spacing:-.005em;color:var(--muted)}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-bottom-color:var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:68px}
+.brand{display:block;width:104px;height:19px;background:var(--accent);-webkit-mask:var(--senler) center/contain no-repeat;mask:var(--senler) center/contain no-repeat}
+nav{display:flex;gap:26px;margin-left:auto;font:500 15px/1 var(--text)}
+nav a{color:var(--muted);transition:color .2s}
+nav a:hover{color:var(--fg)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--text);padding:14px 20px;border-radius:999px;background:var(--fg);color:var(--bg);transition:transform .2s,background .2s,color .2s}
+.btn:hover{background:var(--accent);color:var(--accent-fg);transform:translateY(-1px)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--fg);background:transparent;color:var(--fg)}
+.bar .btn{padding:11px 16px;font-size:14px}
+
+/* Hero */
+.hero{padding-block:72px 40px}
+.hero .eyebrow{display:flex;gap:10px;align-items:center}
+.rocket{display:inline-block;font-size:20px;line-height:1;animation:pulse 1.8s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22) translate(1px,-1px)}}
+.hero h1{font-weight:800;font-size:clamp(44px,8.4vw,118px);line-height:.96;letter-spacing:-.035em;margin-top:22px;max-width:12ch}
+.hero h1 .w{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1 .w:nth-child(2){animation-delay:.06s}.hero h1 .w:nth-child(3){animation-delay:.12s}.hero h1 .w:nth-child(4){animation-delay:.18s}.hero h1 .w:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{transform:translateY(.35em);opacity:.0}to{transform:none;opacity:1}}
+.mark{position:relative;white-space:nowrap}
+.mark::after{content:"";position:absolute;left:-.04em;right:-.04em;bottom:.06em;height:.26em;background:var(--mark);z-index:-1;border-radius:.06em;transform-origin:left;animation:swipe .8s .7s cubic-bezier(.6,0,.2,1) both}
+@keyframes swipe{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero-foot{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:flex-end;justify-content:space-between;margin-top:34px}
+.lede{max-width:40ch;color:var(--muted);font-size:19px;margin:0}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Video placeholder */
+.reel{padding-bottom:24px}
+.stage{position:relative;max-width:100%;aspect-ratio:16/9;border-radius:var(--radius);background:var(--stage);color:var(--stage-fg);overflow:hidden;clip-path:inset(0 round var(--radius));transform:scale(var(--s,.94));transform-origin:center top;transition:transform .1s linear;isolation:isolate}
+.stage::before{content:"";position:absolute;inset:-20%;background:
+  radial-gradient(40% 50% at 20% 30%,color-mix(in srgb,var(--k-start) 22%,transparent),transparent 70%),
+  radial-gradient(35% 45% at 80% 70%,color-mix(in srgb,var(--magenta-hell) 30%,transparent),transparent 70%);
+  filter:blur(30px);animation:drift 14s ease-in-out infinite alternate;z-index:-1}
+@keyframes drift{to{transform:translate(4%,-3%) rotate(6deg)}}
+.stage-in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.play{width:88px;height:88px;border-radius:50%;background:var(--stage-fg);color:var(--stage);display:grid;place-items:center;margin:0 auto 18px;transition:transform .3s}
+.stage:hover .play{transform:scale(1.08)}
+.play svg{width:26px;height:26px;margin-left:4px}
+.stage-label{font:600 12px/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.stage-note{font-size:14px;opacity:.55;margin-top:6px}
+.corner{position:absolute;font:500 12px/1 var(--text);letter-spacing:.08em;opacity:.55}
+.corner.tl{top:20px;left:22px}.corner.br{bottom:20px;right:22px}
+
+/* Logos */
+.clients{padding-block:64px 72px}
+.clients .eyebrow{text-align:center}
+.marquee{margin-top:34px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.track{display:flex;gap:72px;width:max-content;align-items:center;animation:scroll 42s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(calc(-50% - 36px))}}
+.logo{display:block;height:var(--h,34px);aspect-ratio:var(--ar);background:var(--logo);-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;transition:background .25s}
+.logo:hover{background:var(--fg)}
+
+/* Numbers */
+.numbers{padding-block:24px 96px}
+.num-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.num{padding:34px 28px 8px 0}
+.num + .num{padding-left:28px;border-left:1px solid var(--line)}
+.num b{display:block;font:800 clamp(48px,6.4vw,88px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num b small{font-size:.5em;letter-spacing:-.02em;margin-left:.08em}
+.num > span{display:block;margin-top:12px;color:var(--muted)}
+.ph{display:inline-block;margin-top:14px;font:600 11px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px dashed var(--muted);color:var(--muted)}
+
+/* Services */
+.services{padding-block:24px 96px}
+.services h2{font-weight:800;font-size:clamp(32px,4.2vw,52px);letter-spacing:-.03em;line-height:1.02;max-width:16ch}
+.svc{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
+.svc li{border-bottom:1px solid var(--line)}
+.svc a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 0;transition:padding .3s}
+.svc h3{font-weight:700;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em}
+.svc p{margin:0;color:var(--muted)}
+.svc .go{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);transition:background .25s,border-color .25s,transform .25s}
+.svc a:hover{padding-left:14px}
+.svc a:hover .go{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);transform:rotate(-45deg)}
+
+/* CTA */
+.cta{padding-block:0 32px}
+.cta-box{background:var(--box);color:var(--box-fg);border-radius:var(--radius);padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;position:relative;overflow:hidden}
+.cta-box h2{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.04em}
+.cta-box p{margin:0 0 22px;max-width:34ch}
+.cta-box .btn{background:var(--box-accent);color:var(--box-accent-fg)}
+.cta-box .btn:hover{background:var(--box-fg);color:var(--box)}
+.person{display:flex;gap:14px;align-items:center;margin-top:26px;font-size:15px}
+.avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+
+footer{padding-block:40px 48px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+.foot .brand{width:84px;height:15px;background:var(--muted)}
+.foot nav{margin-left:0;font-size:14px;gap:20px}
+
+/* Scroll reveal: visible at rest, only animates where the browser supports scroll timelines */
+@supports (animation-timeline: view()){
+  .reveal{animation:fadeup linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  @keyframes fadeup{from{opacity:.0;transform:translateY(28px)}to{opacity:1;transform:none}}
+}
+
+
+
+.theme{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);display:grid;place-items:center;padding:0;transition:border-color .2s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.theme svg{width:20px;height:20px}
+.theme:hover{border-color:var(--fg)}
+.theme.spin{transform:rotate(180deg)}
+body,header,.stage,.cta-box,.svc .go{transition:background-color .4s,color .4s,border-color .4s}
+.hero h1 .ch{display:inline-block;font-weight:var(--wg,800);transform:translateY(var(--ty,0px));will-change:transform}
+html.cur-text .cur-ring{width:120px;height:120px;margin:-60px 0 0 -60px;background:#fff;border-color:transparent;mix-blend-mode:difference}
+html.cur-text .cur-dot{opacity:0}
+
+.menu-btn{display:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);padding:0;position:relative}
+.menu-btn i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s}
+.menu-btn i:first-child{top:16px}.menu-btn i:last-child{top:23px}
+html.menu-open .menu-btn i:first-child{top:19.5px;transform:rotate(45deg)}
+html.menu-open .menu-btn i:last-child{top:19.5px;transform:rotate(-45deg)}
+.mnav{display:none}
+@media (max-width:820px){
+  .menu-btn{display:block}
+  .mnav{display:grid;gap:4px;overflow:hidden;max-height:0;transition:max-height .45s cubic-bezier(.2,.7,.2,1);padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  html.menu-open .mnav{max-height:420px;padding-bottom:20px}
+  .mnav a{font:800 36px/1.25 var(--display);letter-spacing:-.03em;color:var(--muted)}
+  .mnav a.active{color:var(--fg);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:4px;text-underline-offset:6px}
+}
+@media (max-width:440px){.bar .btn{display:none}}
+{{PAGES_CSS}}
+/* Custom cursor: dot follows exactly, ring trails; only for mouse/trackpad */
+.cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:100;opacity:0;transition:opacity .25s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--fg)}
+.cur-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;border:1.5px solid var(--fg);display:grid;place-items:center;
+  transition:opacity .25s,width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1),background .25s,border-color .25s}
+.cur-ring span{font:600 13px/1 var(--display);color:var(--accent-fg);opacity:0;transition:opacity .2s}
+@media (hover:hover) and (pointer:fine){
+  html.has-cursor, html.has-cursor *{cursor:none!important}
+  html.cur-on .cur-dot, html.cur-on .cur-ring{opacity:1}
+  html.cur-link .cur-ring{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--mark) 55%,transparent);border-color:transparent}
+  html.cur-link .cur-dot{opacity:0}
+  html.cur-play .cur-ring{width:96px;height:96px;margin:-48px 0 0 -48px;background:var(--mark);border-color:transparent}
+  html.cur-play .cur-ring span{opacity:1}
+  html.cur-play .cur-dot{opacity:0}
+  html.cur-down .cur-ring{transform:scale(.85)}
+}
+@media (max-width:820px){
+  nav.main{display:none}
+  .bar{gap:12px}.theme{margin-left:auto}
+  .hero{padding-block:44px 28px}
+  .num-grid{grid-template-columns:1fr}
+  .num,.num + .num{padding:26px 0 18px;border-left:0}
+  .num + .num{border-top:1px solid var(--line)}
+  .svc a{grid-template-columns:minmax(0,1fr) 40px;gap:8px 16px;padding:24px 0}
+  .svc p{grid-column:1;grid-row:2}
+  .svc .go{grid-column:2;grid-row:1 / span 2}
+  .cta-box{grid-template-columns:1fr}
+  .track{gap:48px;animation-duration:30s}
+  @keyframes scroll{to{transform:translateX(calc(-50% - 24px))}}
+  .stage{aspect-ratio:4/5}
+  .play{width:68px;height:68px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .stage{transform:none}
+  .track{flex-wrap:wrap;justify-content:center;width:auto;gap:36px 56px}
+  .track [aria-hidden="true"]{display:none}
+}
+
+/* Newsletter */
+.nl{padding-block:0 32px}
+.nl-box{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;padding:clamp(28px,4vw,48px);border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line)}
+.nl-box h2{font-weight:800;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.02;margin-top:10px;max-width:18ch}
+.nl-box p:not(.eyebrow){margin:12px 0 0;color:var(--muted);max-width:44ch}
+.btn.accent{background:var(--accent);color:var(--accent-fg);font-size:16px;padding:16px 22px}
+.btn.accent:hover{background:var(--fg);color:var(--bg)}
+nav.main .nl-link{color:var(--accent);font-weight:600}
+nav.main .nl-link:hover{color:var(--fg)}
+</style>
+
+<header id="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="Senler Startseite"></a>
+    <nav class="main" aria-label="Hauptnavigation">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#agentur">Agentur</a>
+      <a href="#kontakt">Kontakt</a>
+      <a class="nl-link" href="https://senler.substack.com/" target="_blank" rel="noopener">Newsletter <span aria-hidden="true">↗</span></a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Hell oder dunkel umschalten"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg></button>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <nav class="mnav" aria-label="Mobile Navigation"><a href="#home">Start</a><a href="#leistungen">Leistungen</a><a href="#agentur">Agentur</a><a href="#kontakt">Kontakt</a><a href="https://senler.substack.com/" target="_blank" rel="noopener">Newsletter ↗</a></nav>
+</header>
+
+<main>
+<div class="view" data-view="home">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="rocket" aria-hidden="true">🚀</span>Social Media Agentur · Zürich</p>
+      <h1><span class="w">Content,</span> <span class="w">der</span> <span class="w">in</span> <span class="w">den</span> <span class="w mark">Feed&nbsp;gehört.</span></h1>
+      <div class="hero-foot">
+        <p class="lede">Wir planen, drehen und betreuen Social-Media-Kanäle für Schweizer Marken. Von der Strategie bis zum Kommentar.</p>
+        <div class="cta-row">
+          <a class="btn" href="#kontakt">Projekt starten</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Kunden">
+    <div class="wrap">
+      <p class="eyebrow">Marken, für die wir gearbeitet haben</p>
+    </div>
+    <div class="marquee">
+      <div class="track">
+        {{LOGOS}}
+        {{LOGOS_DUP}}
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label="Zahlen">
+    <div class="wrap">
+      <div class="num-grid">
+        <div class="num reveal"><b><span data-count="120">120</span><small>Mio.</small></b><span>Views für unsere Kunden</span></div>
+        <div class="num reveal"><b><span data-count="40">40</span><small>+</small></b><span>Marken und Kanäle betreut</span></div>
+        <div class="num reveal"><b><span data-count="900">900</span><small>+</small></b><span>Videos pro Jahr produziert</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services">
+    <div class="wrap">
+      <h2 class="reveal">Alles, was ein Kanal braucht.</h2>
+      <ul class="svc">
+        <li class="reveal"><a href="#leistungen"><h3><i class="kat" style="--k:var(--k-start)" aria-hidden="true"></i>Start</h3><p>Strategie-Workshop, Analyse und Einrichtung der Kanäle.</p><span class="go" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="#leistungen"><h3><i class="kat" style="--k:var(--k-betreuung)" aria-hidden="true"></i>Betreuung</h3><p>Eine feste Ansprechperson, die den Kanal laufend begleitet.</p><span class="go" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="#leistungen"><h3><i class="kat" style="--k:var(--k-produktion)" aria-hidden="true"></i>Produktion</h3><p>Reels, TikToks und Videos, gedreht für den Feed, nicht fürs Archiv.</p><span class="go" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="#leistungen"><h3><i class="kat" style="--k:var(--k-distribution)" aria-hidden="true"></i>Distribution und Ads</h3><p>Posten, bewerben und dafür sorgen, dass die Richtigen es sehen.</p><span class="go" aria-hidden="true">→</span></a></li>
+        <li class="reveal"><a href="#leistungen"><h3><i class="kat" style="--k:var(--k-reporting)" aria-hidden="true"></i>Reporting</h3><p>Jeden Monat klare Zahlen und was wir daraus machen.</p><span class="go" aria-hidden="true">→</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="nl">
+    <div class="wrap">
+      <div class="nl-box reveal">
+        <div>
+          <p class="eyebrow">Newsletter</p>
+          <h2>Was auf Social gerade funktioniert.</h2>
+          <p>Insights, Beispiele und Learnings aus unserer Arbeit, direkt in dein Postfach.</p>
+        </div>
+        <a class="btn accent" href="https://senler.substack.com/" target="_blank" rel="noopener">Newsletter abonnieren <span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="cta-box reveal">
+        <h2>Lass uns über deinen Kanal reden.</h2>
+        <div>
+          <p>Schick uns ein kurzes Briefing. Wir melden uns innert zwei Arbeitstagen.</p>
+          <a class="btn" href="https://senler.typeform.com/Anfrage" target="_blank" rel="noopener">Briefing senden <span class="arr">↗</span></a>
+          <div class="person"><img class="avatar" src="{{METIN}}" alt="Metin Senler" width="64" height="64"><span><b>Metin Senler</b><br>Gründer &amp; CEO</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+{{VIEWS}}
+</main>
+<div class="wipe" aria-hidden="true"></div>
+
+<footer>
+  <div class="wrap foot">
+    <span class="brand" aria-hidden="true"></span>
+    <span>Zürich</span>
+    <nav aria-label="Social Media"><a href="https://www.instagram.com/senlermedia" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/senlermedia/" target="_blank" rel="noopener">LinkedIn</a><a href="https://senler.substack.com/" target="_blank" rel="noopener">Newsletter</a></nav>
+    <span>© 2026 Senler Media · <a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
+<div class="cur-ring" aria-hidden="true"><span>Play</span></div><div class="cur-dot" aria-hidden="true"></div>
+<script>
+document.documentElement.style.setProperty('--senler', 'url("{{SENLER}}")');
+(function(){
+  var header=document.querySelector('header'), stage=document.getElementById('stage');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function onScroll(){
+    header.classList.toggle('scrolled', window.scrollY>8);
+    if(reduce||!stage) return;
+    var r=stage.getBoundingClientRect(), vh=window.innerHeight;
+    var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*0.9)));
+    stage.style.setProperty('--s',(0.94+0.06*p).toFixed(4));
+  }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // Count-up: numbers show their value at rest; they count only when scrolled into view.
+  if(reduce||!('IntersectionObserver' in window)) return;
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  nums.forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top>window.innerHeight){ el.textContent='0'; el.dataset.pending='1'; }
+  });
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting||!e.target.dataset.pending) return;
+      var el=e.target, to=+el.dataset.count, t0=null; delete el.dataset.pending; io.unobserve(el);
+      function step(t){ t0=t0||t; var k=Math.min(1,(t-t0)/1400); el.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); }
+      requestAnimationFrame(step);
+    });
+  },{threshold:.5});
+  nums.forEach(function(el){ if(el.dataset.pending) io.observe(el); });
+})();
+
+// Custom cursor
+(function(){
+  if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var root=document.documentElement, dot=document.querySelector('.cur-dot'), ring=document.querySelector('.cur-ring');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.classList.add('has-cursor');
+  var x=-100,y=-100,rx=-100,ry=-100;
+  document.addEventListener('mousemove',function(e){
+    x=e.clientX;y=e.clientY; root.classList.add('cur-on');
+    dot.style.transform='translate('+x+'px,'+y+'px)';
+    var el=e.target;
+    var play=el.closest&&el.closest('.stage,.case');
+    var link=!play&&el.closest&&el.closest('a,button,.logo');
+    var txt=!play&&!link&&el.closest&&el.closest('.hero h1');
+    root.classList.toggle('cur-text',!!txt);
+    root.classList.toggle('cur-play',!!play);
+    root.classList.toggle('cur-link',!!link);
+  },{passive:true});
+  document.addEventListener('mouseleave',function(){root.classList.remove('cur-on')});
+  document.addEventListener('mousedown',function(){root.classList.add('cur-down')});
+  document.addEventListener('mouseup',function(){root.classList.remove('cur-down')});
+  (function loop(){
+    var k=calm?1:0.18; rx+=(x-rx)*k; ry+=(y-ry)*k;
+    ring.style.translate=rx+'px '+ry+'px';
+    requestAnimationFrame(loop);
+  })();
+})();
+
+// Theme toggle
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme');
+  try{ var s=localStorage.getItem('senler-theme'); if(s) root.setAttribute('data-theme',s); }catch(e){}
+  btn.addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme')||'light';
+    var next=cur==='dark'?'light':'dark';
+    root.setAttribute('data-theme',next); btn.classList.toggle('spin');
+    try{ localStorage.setItem('senler-theme',next); }catch(e){}
+  });
+})();
+// Title reacts to the cursor: letters near it get lighter and lift slightly
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var h=document.querySelector('.hero h1'); if(!h) return;
+  [].forEach.call(h.querySelectorAll('.w'),function(w){
+    var walker=document.createTreeWalker(w,NodeFilter.SHOW_TEXT), nodes=[], n;
+    while(n=walker.nextNode()) nodes.push(n);
+    nodes.forEach(function(node){
+      var frag=document.createDocumentFragment();
+      Array.from(node.textContent).forEach(function(c){
+        if(c===' '||c==='\u00a0'){ frag.appendChild(document.createTextNode(c)); return; }
+        var s=document.createElement('span'); s.className='ch'; s.textContent=c; frag.appendChild(s);
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+  });
+  var chars=[].slice.call(h.querySelectorAll('.ch')).map(function(el){return {el:el,f:0}});
+  var mx=-1e4,my=-1e4,active=false,R=170;
+  window.addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;if(!active){active=true;requestAnimationFrame(tick);}},{passive:true});
+  document.addEventListener('mouseleave',function(){mx=my=-1e4});
+  function tick(){
+    var moving=false;
+    chars.forEach(function(c){
+      var r=c.el.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+      var d=Math.hypot(mx-cx,my-cy), target=Math.max(0,1-d/R); target=target*target*(3-2*target);
+      c.f+=(target-c.f)*0.14;
+      if(Math.abs(target-c.f)>0.002) moving=true;
+      c.el.style.setProperty('--wg',Math.round(800-480*c.f));
+      c.el.style.setProperty('--ty',(-10*c.f).toFixed(2)+'px');
+    });
+    if(moving||mx>-1e4) requestAnimationFrame(tick); else active=false;
+  }
+})();
+{{PAGES_JS}}
+</script>

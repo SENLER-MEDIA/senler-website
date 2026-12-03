@@ -1,0 +1,5 @@
+# Netlify: veroeffentlicht den Ordner "website" direkt, ohne Build-Schritt.
+# Nach Aenderungen in "quellcode" zuerst "python3 quellcode/build.py" ausfuehren
+# und dann beide Ordner zusammen committen.
+[build]
+  publish = "website"
