@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var s=localStorage.getItem("senler-theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>
 <!-- Design & Code: Sam Asuncion, 2026
      © 2026 Sam Asuncion. Entwurf aus Eigeninitiative, nicht im Auftrag erstellt.
      Version 1.0, Stand 30.11.2026 -->
@@ -25,7 +26,7 @@
   --text:"Source Serif 4",Georgia,"Times New Roman",serif;
   --wrap:1180px; --radius:22px;
 }
-/* Dunkel nur per Schalter; Standard ist hell. */
+/* Standard ist dunkel (Agentur); hell per Schalter. */
 :root[data-theme="dark"]{
   --bg:var(--charcoal); --surface:#282E2A; --fg:var(--offwhite); --muted:#D7D8D7; --line:#383E3A;
   --logo:#8F9391; --stage:#151917; --stage-fg:var(--offwhite);
