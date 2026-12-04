@@ -34,6 +34,8 @@ t=t.replace('{{TEL_LINK}}',re.sub(r'[^0-9+]','',KONTAKT['TEL']))
 t=re.sub(r'<link rel="preconnect"[^>]*>\n?','',t)
 t=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com[^>]*>','<link rel="stylesheet" href="fonts/fonts.css">',t)
 t=t.replace('<meta name="claude:viewport-fit-sides" content="cover">\n','')
-t='<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+t.rstrip()+'\n</html>\n'
+# Standard ist dunkel; eine gespeicherte Wahl wird vor dem ersten Zeichnen gesetzt, damit nichts flackert
+THEME_SCRIPT='<script>try{var s=localStorage.getItem("senler-theme");if(s)document.documentElement.setAttribute("data-theme",s)}catch(e){}</script>\n'
+t='<!doctype html>\n<html lang="de" data-theme="dark">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'+THEME_SCRIPT+t.rstrip()+'\n</html>\n'
 out=here.parent/'website'/'index.html'; out.write_text(t)
 print('geschrieben:',out,len(t),'Zeichen')
