@@ -53,6 +53,8 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 header.scrolled{border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:block;width:104px;height:19px;background:var(--accent);-webkit-mask:var(--senler) center/contain no-repeat;mask:var(--senler) center/contain no-repeat}
+/* Markenregel: auf dunklem Grund steht die Wortmarke immer in Off White */
+:root[data-theme="dark"] header .brand{background:var(--offwhite)}
 nav{display:flex;gap:26px;margin-left:auto;font:500 15px/1 var(--ui)}
 nav a{color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--fg)}
