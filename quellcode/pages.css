@@ -15,9 +15,9 @@ nav.main a.active::after{content:"";position:absolute;left:0;right:0;bottom:-8px
 .view.enter .page-head > .wrap > *:nth-child(4){animation-delay:.18s}
 
 .page-head{padding-block:72px 40px}
-.page-title{font-weight:800;font-size:clamp(42px,7vw,96px);line-height:.98;letter-spacing:-.035em;margin-top:18px;max-width:14ch}
+.page-title{font-weight:900;font-size:clamp(42px,7vw,96px);line-height:.98;letter-spacing:-.035em;margin-top:18px;max-width:14ch}
 .page-head .lede{margin-top:22px}
-.sec-title{font-weight:800;font-size:clamp(30px,4vw,48px);letter-spacing:-.03em}
+.sec-title{font-weight:900;font-size:clamp(30px,4vw,48px);letter-spacing:-.035em}
 .note{color:var(--muted);font-size:14px;margin:22px 0 0}
 
 /* Chips */
@@ -124,7 +124,7 @@ nav.main a.active::after{content:"";position:absolute;left:0;right:0;bottom:-8px
 .brief .note{margin:-14px 0 0}
 .err{color:var(--berry);margin:-10px 0 0;font-weight:500}
 .sent{position:absolute;inset:-12px;border-radius:var(--radius);background:var(--box);color:var(--box-fg);display:grid;place-content:center;justify-items:center;text-align:center;gap:10px;padding:32px;animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.sent h2{font-weight:800;font-size:clamp(32px,4vw,48px);letter-spacing:-.03em}
+.sent h2{font-weight:900;font-size:clamp(32px,4vw,48px);letter-spacing:-.035em}
 .sent p{margin:0}
 .launch{font-size:72px;line-height:1;animation:launch 1.6s cubic-bezier(.5,0,.2,1) both}
 @keyframes launch{0%{transform:translateY(120px) scale(.6);opacity:0}40%{transform:translateY(-10px) scale(1.05);opacity:1}55%{transform:translateY(0) scale(1)}100%{transform:translateY(0)}}
@@ -157,13 +157,12 @@ nav.main a.active::after{content:"";position:absolute;left:0;right:0;bottom:-8px
 }
 
 .brief-card{display:grid;gap:18px;justify-items:start;padding:clamp(28px,5vw,56px);border-radius:var(--radius);background:var(--box);color:var(--box-fg)}
-.brief-card h2{font-weight:800;font-size:clamp(32px,4.4vw,56px);letter-spacing:-.03em;line-height:1}
+.brief-card h2{font-weight:900;font-size:clamp(32px,4.4vw,56px);letter-spacing:-.035em;line-height:1}
 .brief-card p{margin:0;max-width:44ch}
 .brief-card .tags li{background:transparent;border-color:color-mix(in srgb,var(--box-fg) 25%,transparent)}
 .brief-card .btn{background:var(--box-accent);color:var(--box-accent-fg);font-size:17px;padding:16px 24px}
 .brief-card .btn:hover{background:var(--box-fg);color:var(--box)}
 .brief-card .note{color:inherit;opacity:.65;margin:0}
-.rocket.big{font-size:44px}
 .acc-b .links{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px 24px;margin:0}
 .acc-b .links a{font-weight:600;color:var(--fg);text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:3px;text-underline-offset:5px}
 

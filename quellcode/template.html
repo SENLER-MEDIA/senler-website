@@ -61,9 +61,8 @@ nav a:hover{color:var(--fg)}
 /* Hero */
 .hero{padding-block:72px 40px}
 .hero .eyebrow{display:flex;gap:10px;align-items:center}
-.rocket{display:inline-block;font-size:20px;line-height:1;animation:pulse 1.8s ease-in-out infinite;transform-origin:50% 60%}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22) translate(1px,-1px)}}
-.hero h1{font-weight:800;font-size:clamp(44px,8.4vw,118px);line-height:.96;letter-spacing:-.035em;margin-top:22px;max-width:12ch}
+.hero h1{font-weight:900;font-size:clamp(44px,8.4vw,118px);line-height:.96;letter-spacing:-.035em;margin-top:22px;max-width:12ch}
 .hero h1 .w{display:inline-block;animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
 .hero h1 .w:nth-child(2){animation-delay:.06s}.hero h1 .w:nth-child(3){animation-delay:.12s}.hero h1 .w:nth-child(4){animation-delay:.18s}.hero h1 .w:nth-child(5){animation-delay:.24s}
 @keyframes rise{from{transform:translateY(.35em);opacity:.0}to{transform:none;opacity:1}}
@@ -113,7 +112,7 @@ nav a:hover{color:var(--fg)}
 
 /* Services */
 .services{padding-block:24px 96px}
-.services h2{font-weight:800;font-size:clamp(32px,4.2vw,52px);letter-spacing:-.03em;line-height:1.02;max-width:16ch}
+.services h2{font-weight:900;font-size:clamp(32px,4.2vw,52px);letter-spacing:-.035em;line-height:1.02;max-width:16ch}
 .svc{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--line)}
 .svc li{border-bottom:1px solid var(--line)}
 .svc a{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 40px;gap:24px;align-items:center;padding:30px 0;transition:padding .3s}
@@ -126,7 +125,7 @@ nav a:hover{color:var(--fg)}
 /* CTA */
 .cta{padding-block:0 32px}
 .cta-box{background:var(--box);color:var(--box-fg);border-radius:var(--radius);padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end;position:relative;overflow:hidden}
-.cta-box h2{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.04em}
+.cta-box h2{font-weight:900;font-size:clamp(40px,6vw,84px);line-height:.95;letter-spacing:-.035em}
 .cta-box p{margin:0 0 22px;max-width:34ch}
 .cta-box .btn{background:var(--box-accent);color:var(--box-accent-fg)}
 .cta-box .btn:hover{background:var(--box-fg);color:var(--box)}
@@ -151,7 +150,7 @@ footer{padding-block:40px 48px;color:var(--muted);font-size:14px}
 .theme:hover{border-color:var(--fg)}
 .theme.spin{transform:rotate(180deg)}
 body,header,.stage,.cta-box,.svc .go{transition:background-color .4s,color .4s,border-color .4s}
-.hero h1 .ch{display:inline-block;font-weight:var(--wg,800);transform:translateY(var(--ty,0px));will-change:transform}
+.hero h1 .ch{display:inline-block;font-weight:var(--wg,900);transform:translateY(var(--ty,0px));will-change:transform}
 html.cur-text .cur-ring{width:120px;height:120px;margin:-60px 0 0 -60px;background:#fff;border-color:transparent;mix-blend-mode:difference}
 html.cur-text .cur-dot{opacity:0}
 
@@ -212,7 +211,7 @@ html.menu-open .menu-btn i:last-child{top:19.5px;transform:rotate(-45deg)}
 /* Newsletter */
 .nl{padding-block:0 32px}
 .nl-box{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;padding:clamp(28px,4vw,48px);border-radius:var(--radius);background:var(--surface);border:1.5px solid var(--line)}
-.nl-box h2{font-weight:800;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.02;margin-top:10px;max-width:18ch}
+.nl-box h2{font-weight:900;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.035em;line-height:1.02;margin-top:10px;max-width:18ch}
 .nl-box p:not(.eyebrow){margin:12px 0 0;color:var(--muted);max-width:44ch}
 .btn.accent{background:var(--accent);color:var(--accent-fg);font-size:16px;padding:16px 22px}
 .btn.accent:hover{background:var(--fg);color:var(--bg)}
@@ -239,7 +238,7 @@ nav.main .nl-link:hover{color:var(--fg)}
 <div class="view" data-view="home">
   <section class="hero">
     <div class="wrap">
-      <p class="eyebrow"><span class="rocket" aria-hidden="true">🚀</span>Social Media Agentur · Zürich</p>
+      <p class="eyebrow">Social Media Agentur · Zürich</p>
       <h1><span class="w">Content,</span> <span class="w">der</span> <span class="w">in</span> <span class="w">den</span> <span class="w mark">Feed&nbsp;gehört.</span></h1>
       <div class="hero-foot">
         <p class="lede">Wir planen, drehen und betreuen Social-Media-Kanäle für Schweizer Marken. Von der Strategie bis zum Kommentar.</p>
@@ -423,7 +422,7 @@ document.documentElement.style.setProperty('--senler', 'url("{{SENLER}}")');
       var d=Math.hypot(mx-cx,my-cy), target=Math.max(0,1-d/R); target=target*target*(3-2*target);
       c.f+=(target-c.f)*0.14;
       if(Math.abs(target-c.f)>0.002) moving=true;
-      c.el.style.setProperty('--wg',Math.round(800-480*c.f));
+      c.el.style.setProperty('--wg',Math.round(900-580*c.f));
       c.el.style.setProperty('--ty',(-10*c.f).toFixed(2)+'px');
     });
     if(moving||mx>-1e4) requestAnimationFrame(tick); else active=false;
