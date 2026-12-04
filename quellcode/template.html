@@ -154,6 +154,8 @@ body,header,.stage,.cta-box,.svc .go{transition:background-color .4s,color .4s,b
 .hero h1 .ch{display:inline-block;font-weight:var(--wg,900);transform:translateY(var(--ty,0px));will-change:transform}
 html.cur-text .cur-ring{width:120px;height:120px;margin:-60px 0 0 -60px;background:#fff;border-color:transparent;mix-blend-mode:difference}
 html.cur-text .cur-dot{opacity:0}
+/* Unter der Lupe (Umkehrung) zeigt der Balken das Senler-Giftgrün #A7F500: #580AFF wird durch die Umkehrung zu #A7F500 */
+html.cur-text .hero h1 .mark::after{background:radial-gradient(circle 60px at calc(var(--mx,-999px) + .04em) calc(100% + .06em - var(--mb,-999px)),#580AFF 59.5px,var(--mark) 60px)}
 
 .menu-btn{display:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--fg);padding:0;position:relative}
 .menu-btn i{position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:currentColor;transition:transform .3s,top .3s}
@@ -362,6 +364,7 @@ document.documentElement.style.setProperty('--senler', 'url("{{SENLER}}")');
   if(!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   var root=document.documentElement, dot=document.querySelector('.cur-dot'), ring=document.querySelector('.cur-ring');
   var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mark=document.querySelector('.hero h1 .mark');
   root.classList.add('has-cursor');
   var x=-100,y=-100,rx=-100,ry=-100;
   document.addEventListener('mousemove',function(e){
@@ -381,6 +384,7 @@ document.documentElement.style.setProperty('--senler', 'url("{{SENLER}}")');
   (function loop(){
     var k=calm?1:0.18; rx+=(x-rx)*k; ry+=(y-ry)*k;
     ring.style.translate=rx+'px '+ry+'px';
+    if(mark){ var r=mark.getBoundingClientRect(); mark.style.setProperty('--mx',(rx-r.left)+'px'); mark.style.setProperty('--mb',(r.bottom-ry)+'px'); }
     requestAnimationFrame(loop);
   })();
 })();
