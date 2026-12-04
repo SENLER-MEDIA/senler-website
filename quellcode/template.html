@@ -6,7 +6,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..900&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=Source+Serif+4:opsz,wght@8..60,200..900&display=swap">
 <style>
 /* Layout: one calm column; type carries the page, video and logos give it life. Brand colours from the Senler guide v1.2. */
 :root{
@@ -18,8 +18,9 @@
   --accent:var(--magenta); --accent-fg:var(--offwhite);
   --box:var(--charcoal); --box-fg:var(--offwhite); --box-accent:var(--magenta-hell); --box-accent-fg:var(--charcoal);
   --mark:var(--accent); --berry:var(--accent);
-  --display:"Outfit","Causten","Avenir Next","Helvetica Neue",Arial,sans-serif;
-  --text:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --ui:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --text:"Source Serif 4",Georgia,"Times New Roman",serif;
   --wrap:1180px; --radius:22px;
 }
 /* Dunkel nur per Schalter; Standard ist hell. */
@@ -46,10 +47,10 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 header.scrolled{border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:block;width:104px;height:19px;background:var(--accent);-webkit-mask:var(--senler) center/contain no-repeat;mask:var(--senler) center/contain no-repeat}
-nav{display:flex;gap:26px;margin-left:auto;font:500 15px/1 var(--text)}
+nav{display:flex;gap:26px;margin-left:auto;font:500 15px/1 var(--ui)}
 nav a{color:var(--muted);transition:color .2s}
 nav a:hover{color:var(--fg)}
-.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--text);padding:14px 20px;border-radius:999px;background:var(--fg);color:var(--bg);transition:transform .2s,background .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--ui);padding:14px 20px;border-radius:999px;background:var(--fg);color:var(--bg);transition:transform .2s,background .2s,color .2s}
 .btn:hover{background:var(--accent);color:var(--accent-fg);transform:translateY(-1px)}
 .btn .arr{transition:transform .2s}
 .btn:hover .arr{transform:translateX(3px)}
@@ -85,9 +86,9 @@ nav a:hover{color:var(--fg)}
 .play{width:88px;height:88px;border-radius:50%;background:var(--stage-fg);color:var(--stage);display:grid;place-items:center;margin:0 auto 18px;transition:transform .3s}
 .stage:hover .play{transform:scale(1.08)}
 .play svg{width:26px;height:26px;margin-left:4px}
-.stage-label{font:600 12px/1.4 var(--text);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.stage-label{font:600 12px/1.4 var(--ui);letter-spacing:.14em;text-transform:uppercase;opacity:.75}
 .stage-note{font-size:14px;opacity:.55;margin-top:6px}
-.corner{position:absolute;font:500 12px/1 var(--text);letter-spacing:.08em;opacity:.55}
+.corner{position:absolute;font:500 12px/1 var(--ui);letter-spacing:.08em;opacity:.55}
 .corner.tl{top:20px;left:22px}.corner.br{bottom:20px;right:22px}
 
 /* Logos */
@@ -108,7 +109,7 @@ nav a:hover{color:var(--fg)}
 .num b{display:block;font:800 clamp(48px,6.4vw,88px)/1 var(--display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .num b small{font-size:.5em;letter-spacing:-.02em;margin-left:.08em}
 .num > span{display:block;margin-top:12px;color:var(--muted)}
-.ph{display:inline-block;margin-top:14px;font:600 11px/1 var(--text);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px dashed var(--muted);color:var(--muted)}
+.ph{display:inline-block;margin-top:14px;font:600 11px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;padding:6px 9px;border-radius:999px;border:1px dashed var(--muted);color:var(--muted)}
 
 /* Services */
 .services{padding-block:24px 96px}
